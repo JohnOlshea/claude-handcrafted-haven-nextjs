@@ -57,11 +57,11 @@ export async function getReviews(productId: number) {
 
 export async function getArtisans() {
   await connection();
-  return sql<Artisan[]>`select * from artisans order by name`;
+  return sql<Artisan[]>`select id, name, craft, story from artisans order by name`;
 }
 
 export async function getArtisan(id: number) {
   await connection();
-  const [a] = await sql<Artisan[]>`select * from artisans where id = ${id}`;
+  const [a] = await sql<Artisan[]>`select id, name, craft, story from artisans where id = ${id}`;
   return a;
 }

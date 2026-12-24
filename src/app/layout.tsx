@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import Link from "next/link";
+import { getArtisanId } from "@/lib/session";
 import "./globals.css";
 
 const head = Bricolage_Grotesque({ subsets: ["latin"], variable: "--head" });
@@ -11,7 +12,8 @@ export const metadata: Metadata = {
   description: "Buy handmade goods from independent artisans.",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const signedIn = (await getArtisanId()) !== null;
   return (
     <html lang="en" className={`${head.variable} ${body.variable}`}>
       <body>
@@ -21,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <nav aria-label="Main">
             <Link href="/products">Shop</Link>
             <Link href="/artisans">Artisans</Link>
+            <Link href={signedIn ? "/dashboard" : "/login"}>{signedIn ? "Dashboard" : "Sign in"}</Link>
           </nav>
         </header>
         <main id="main" className="wrap">{children}</main>
