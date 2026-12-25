@@ -16,7 +16,7 @@ export const money = (cents: number) =>
 
 export type Filters = {
   q?: string; category?: string; min?: number; max?: number;
-  sort?: string; page?: number; artisanId?: number;
+  sort?: string; page?: number; artisanId?: number; limit?: number;
 };
 
 export async function getProducts(f: Filters = {}) {
@@ -34,7 +34,7 @@ export async function getProducts(f: Filters = {}) {
       ${f.max ? sql`and p.price_cents <= ${Math.round(f.max * 100)}` : sql``}
       ${f.artisanId ? sql`and p.artisan_id = ${f.artisanId}` : sql``}
     order by ${order}, p.id
-    limit ${PAGE_SIZE} offset ${((f.page ?? 1) - 1) * PAGE_SIZE}`;
+    limit ${f.limit ?? PAGE_SIZE} offset ${((f.page ?? 1) - 1) * PAGE_SIZE}`;
   return { products: rows, total: rows[0]?.total ?? 0 };
 }
 
