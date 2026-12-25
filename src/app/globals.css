@@ -60,7 +60,7 @@ legend{font-weight:600}
 .reviews li{border:1px solid var(--line);border-radius:var(--radius);padding:1rem}
 .review-form{max-width:32rem;margin-top:2rem}
 .review-form>label{display:block;margin-bottom:1rem}
-input:not([type=radio]),textarea{display:block;width:100%;font:inherit;padding:.6rem;border:1px solid #76807a;border-radius:8px}
+input:not([type=radio]),textarea,.review-form select{display:block;width:100%;font:inherit;padding:.6rem;border:1px solid #76807a;border-radius:8px}
 .row label{display:inline-block;margin-right:1rem}
 input[type=radio]{accent-color:var(--accent)}
 
