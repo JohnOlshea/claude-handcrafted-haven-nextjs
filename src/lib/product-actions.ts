@@ -1,13 +1,11 @@
 "use server";
-import { del, put } from "@vercel/blob";
 import { redirect } from "next/navigation";
 import { CATEGORIES } from "./data";
 import { sql } from "./db";
+import { imageError, removeImage, upload } from "./images";
 import { getArtisanId } from "./session";
 
 export type ProductState = { error?: string; values?: Record<string, string> };
-
-const IMAGE_TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
 async function requireArtisan() {
   const artisanId = await getArtisanId();
@@ -30,18 +28,9 @@ function parse(form: FormData, imageRequired: boolean) {
   else if (!(CATEGORIES as readonly string[]).includes(category)) error = "Choose a category.";
   else if (!(cents > 0 && cents <= 100_000_000)) error = "Enter a price between 0.01 and 1,000,000.";
   else if (!image && imageRequired) error = "Choose an image.";
-  else if (image && !IMAGE_TYPES[image.type]) error = "Use a JPG, PNG or WebP image.";
-  else if (image && image.size > 3 * 1024 * 1024) error = "The image must be 3MB or smaller.";
+  else error = imageError(image);
 
   return { error, values, title, description, category, cents, image };
-}
-
-const upload = async (image: File) =>
-  (await put(`products/${crypto.randomUUID()}.${IMAGE_TYPES[image.type]}`, image, { access: "public" })).url;
-
-/** A failed cleanup leaves an unused file but must not fail the request */
-async function removeImage(url: string | null) {
-  if (url) await del(url).catch(console.error);
 }
 
 export async function addProduct(_: ProductState, form: FormData): Promise<ProductState> {
@@ -51,7 +40,7 @@ export async function addProduct(_: ProductState, form: FormData): Promise<Produ
 
   let id: number;
   try {
-    const url = await upload(image!);
+    const url = await upload("products", image!);
     const [row] = await sql<{ id: number }[]>`
       insert into products (artisan_id, title, description, category, price_cents, image_url)
       values (${artisanId}, ${title}, ${description}, ${category}, ${cents}, ${url}) returning id`;
@@ -73,7 +62,7 @@ export async function updateProduct(id: number, _: ProductState, form: FormData)
   if (!current) return { error: "Product not found.", values };
 
   try {
-    const url = image ? await upload(image) : current.image_url;
+    const url = image ? await upload("products", image) : current.image_url;
     await sql`
       update products set title = ${title}, description = ${description}, category = ${category},
         price_cents = ${cents}, image_url = ${url}
