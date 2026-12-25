@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import Link from "next/link";
+import { logout } from "@/lib/auth-actions";
+import { getArtisan } from "@/lib/data";
 import { getArtisanId } from "@/lib/session";
 import "./globals.css";
 
@@ -13,7 +15,8 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const signedIn = (await getArtisanId()) !== null;
+  const id = await getArtisanId();
+  const artisan = id ? await getArtisan(id) : undefined;
   return (
     <html lang="en" className={`${head.variable} ${body.variable}`}>
       <body>
@@ -23,7 +26,21 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <nav aria-label="Main">
             <Link href="/products">Shop</Link>
             <Link href="/artisans">Artisans</Link>
-            <Link href={signedIn ? "/dashboard" : "/login"}>{signedIn ? "Dashboard" : "Sign in"}</Link>
+            {artisan ? (
+              <>
+                <Link href="/dashboard" className="account" aria-label={`Dashboard for ${artisan.name}`}>
+                  {artisan.image_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="avatar" src={artisan.image_url} alt="" />
+                  ) : (
+                    <span className="avatar" aria-hidden="true">{artisan.name.charAt(0).toUpperCase()}</span>
+                  )}
+                </Link>
+                <form action={logout}><button className="link-button">Sign out</button></form>
+              </>
+            ) : (
+              <Link href="/login">Sign in</Link>
+            )}
           </nav>
         </header>
         <main id="main" className="wrap">{children}</main>
