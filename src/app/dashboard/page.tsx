@@ -17,7 +17,7 @@ export default async function Dashboard() {
   return (
     <section>
       <h1>Welcome, {artisan.name}</h1>
-      <p><Link className="btn" href="/dashboard/products/new">Add product</Link></p>
+      <p><Link className="btn" href="/dashboard/products/new">Add product</Link> <Link className="btn light" href="/dashboard/profile">Edit profile</Link></p>
       <h2>Your listings</h2>
       {!products.length && <p>You have no listings yet.</p>}
       <ul className="grid">

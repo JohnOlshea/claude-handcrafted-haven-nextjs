@@ -8,7 +8,7 @@ export type Product = {
   id: number; artisan_id: number; artisan: string; title: string; description: string;
   category: string; price_cents: number; stock: number; image_url: string | null;
 };
-export type Artisan = { id: number; name: string; craft: string; story: string };
+export type Artisan = { id: number; name: string; craft: string; story: string; image_url: string | null };
 export type Review = { id: number; name: string; rating: number; body: string };
 
 export const money = (cents: number) =>
@@ -57,11 +57,11 @@ export async function getReviews(productId: number) {
 
 export async function getArtisans() {
   await connection();
-  return sql<Artisan[]>`select id, name, craft, story from artisans order by name`;
+  return sql<Artisan[]>`select id, name, craft, story, image_url from artisans order by name`;
 }
 
 export async function getArtisan(id: number) {
   await connection();
-  const [a] = await sql<Artisan[]>`select id, name, craft, story from artisans where id = ${id}`;
+  const [a] = await sql<Artisan[]>`select id, name, craft, story, image_url from artisans where id = ${id}`;
   return a;
 }

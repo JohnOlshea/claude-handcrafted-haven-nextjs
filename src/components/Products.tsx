@@ -2,10 +2,12 @@
 import Link from "next/link";
 import { money, type Product } from "@/lib/data";
 
-export function Photo({ id, src, alt }: { id: number; src?: string | null; alt: string }) {
+type PhotoProps = { id: number; src?: string | null; alt: string; className?: string };
+
+export function Photo({ id, src, alt, className = "" }: PhotoProps) {
   return src
-    ? <img className="ph" src={src} alt={alt} />
-    : <div className={`ph t${(id % 4) + 1}`} role="img" aria-label={alt} />;
+    ? <img className={`ph ${className}`} src={src} alt={alt} />
+    : <div className={`ph t${(id % 4) + 1} ${className}`} role="img" aria-label={alt} />;
 }
 
 export function ProductGrid({ products }: { products: Product[] }) {
