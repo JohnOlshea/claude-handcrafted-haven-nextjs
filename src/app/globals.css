@@ -15,7 +15,10 @@ ul{list-style:none;padding:0;margin:0}
 
 .site-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;padding-block:1rem;border-bottom:1px solid var(--line)}
 .logo{font:700 1.3rem var(--head),system-ui,sans-serif;text-decoration:none}
-nav{display:flex;gap:1.5rem}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem}
+.avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--accent);color:#fff;font-weight:600}
+nav a.account{padding:0}
+.link-button{background:none;border:0;padding:.4rem 0;font:inherit;color:var(--ink);cursor:pointer}
 nav a{color:var(--ink);text-decoration:none;padding-block:.4rem}
 nav a[aria-current]{border-bottom:3px solid var(--accent)}
 .site-footer{border-top:1px solid var(--line);margin-top:4rem;color:var(--muted)}

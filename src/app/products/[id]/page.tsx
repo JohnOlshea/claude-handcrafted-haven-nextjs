@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Photo } from "@/components/Products";
+import { ReviewForm } from "@/components/ReviewForm";
 import { getProduct, getReviews, money, toId } from "@/lib/data";
-import { addReview } from "./actions";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -41,18 +41,7 @@ export default async function ProductPage({ params }: Props) {
             </li>
           ))}
         </ul>
-        <form className="review-form" action={addReview.bind(null, product.id)}>
-          <h3>Write a review</h3>
-          <fieldset className="row">
-            <legend>Rating, 5 is best</legend>
-            {[1, 2, 3, 4, 5].map((n) => (
-              <label key={n}><input type="radio" name="rating" value={n} required /> {n}</label>
-            ))}
-          </fieldset>
-          <label>Name <input name="name" maxLength={80} autoComplete="name" required /></label>
-          <label>Review <textarea name="body" rows={4} maxLength={1000} required /></label>
-          <button className="btn">Post review</button>
-        </form>
+        <ReviewForm productId={product.id} />
       </section>
     </>
   );

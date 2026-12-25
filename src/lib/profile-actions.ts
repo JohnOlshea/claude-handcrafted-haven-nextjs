@@ -1,4 +1,5 @@
 "use server";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { sql } from "./db";
 import { imageError, removeImage, upload } from "./images";
@@ -31,5 +32,6 @@ export async function updateProfile(_: ProfileState, form: FormData): Promise<Pr
     console.error(error);
     return { error: "Could not save your profile. Please try again.", values };
   }
+  revalidatePath("/", "layout"); // refreshes the header photo
   redirect(`/artisans/${id}`);
 }
